@@ -5,6 +5,7 @@ import { type FileData, type FolderData } from "~/types";
 
 export const Favorites = () => {
   const [data, setData] = useState<(FileData | FolderData)[]>([]);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -20,6 +21,9 @@ export const Favorites = () => {
       })
       .catch((error) => {
         setError(error.message);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   }, []);
 
@@ -31,6 +35,7 @@ export const Favorites = () => {
     <Folder
       navTitle="Favorites"
       data={data}
+      loading={loading}
       gridView={GridView}
       tableView={TableView}
       options={[

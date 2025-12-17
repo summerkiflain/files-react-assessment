@@ -5,6 +5,7 @@ import { type FileData, type FolderData } from "~/types";
 
 export const Homepage = () => {
   const [data, setData] = useState<(FileData | FolderData)[]>([]);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -20,6 +21,9 @@ export const Homepage = () => {
       })
       .catch((error) => {
         setError(error.message);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   }, []);
 
@@ -31,6 +35,7 @@ export const Homepage = () => {
     <Folder
       navTitle="Home"
       data={data}
+      loading={loading}
       gridView={GridView}
       tableView={TableView}
       options={[
