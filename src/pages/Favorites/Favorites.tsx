@@ -1,36 +1,11 @@
-import { useEffect, useState } from "react";
 import { notifications } from "@mantine/notifications";
 import { Folder } from "~/components";
 import { type FileData, type FolderData } from "~/types";
 import { NOTIFICATION_AUTOCLOSE } from "~/constants.ts";
+import { useItems } from '~/context/ItemsContext.tsx';
 
 export const Favorites = () => {
-  const [data, setData] = useState<(FileData | FolderData)[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch("/favorites.json")
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("Failed to fetch favorites");
-        }
-        return res.json();
-      })
-      .then((result) => {
-        setData(result.items);
-      })
-      .catch((error) => {
-        setError(error.message);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
-
-  if (error) {
-    return <div>Error: {error}</div>;
-  }
+  const { favorites, removeFavorite, deleteItem, loading } = useItems();
 
   const breadcrumbs = [
     { title: "Home", href: "/" },
@@ -38,7 +13,7 @@ export const Favorites = () => {
   ];
 
   const handleRemoveFavorite = (item: FileData | FolderData) => {
-    setData(prev => prev.filter(i => i.id !== item.id));
+    removeFavorite(item.id);
     notifications.show({
       title: 'Removed from Favorites',
       message: `${item.name} has been removed from your favorites.`,
@@ -68,7 +43,7 @@ export const Favorites = () => {
   };
 
   const handleDelete = (item: FileData | FolderData) => {
-    setData(prev => prev.filter(i => i.id !== item.id));
+    deleteItem(item.id);
     notifications.show({
       title: 'Item Deleted',
       message: `${item.name} has been deleted.`,
@@ -80,7 +55,7 @@ export const Favorites = () => {
   return (
     <Folder
       breadcrumbs={breadcrumbs}
-      data={data}
+      data={favorites}
       loading={loading}
       options={[
         {

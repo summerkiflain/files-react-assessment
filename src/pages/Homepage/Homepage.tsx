@@ -1,46 +1,31 @@
-import { useEffect, useState } from "react";
 import { notifications } from "@mantine/notifications";
 import { Folder } from "~/components";
 import { type FileData, type FolderData } from "~/types";
 import { NOTIFICATION_AUTOCLOSE } from "~/constants.ts";
+import { useItems } from '~/context/ItemsContext.tsx';
 
 export const Homepage = () => {
-  const [data, setData] = useState<(FileData | FolderData)[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch("/items.json")
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("Failed to fetch data");
-        }
-        return res.json();
-      })
-      .then((result) => {
-        setData(result.items);
-      })
-      .catch((error) => {
-        setError(error.message);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, []);
-
-  if (error) {
-    return <div>Error: {error}</div>;
-  }
+  const { items, loading, addFavorite, deleteItem } = useItems();
 
   const breadcrumbs = [{ title: "Home", href: "/" }];
 
   const handleFavorite = (item: FileData | FolderData) => {
-    notifications.show({
-      title: 'Added to Favorites',
-      message: `${item.name} has been added to your favorites.`,
-      color: 'blue',
-      autoClose: NOTIFICATION_AUTOCLOSE,
-    });
+    const wasAdded = addFavorite(item);
+    if (wasAdded) {
+      notifications.show({
+        title: 'Added to Favorites',
+        message: `${item.name} has been added to your favorites.`,
+        color: 'blue',
+        autoClose: NOTIFICATION_AUTOCLOSE,
+      });
+    } else {
+      notifications.show({
+        title: 'Already added to Favorites',
+        message: `${item.name} has been already added to your favorites.`,
+        color: 'red',
+        autoClose: NOTIFICATION_AUTOCLOSE,
+      });
+    }
   };
 
   const handleShare = (item: FileData | FolderData) => {
@@ -54,7 +39,7 @@ export const Homepage = () => {
   };
 
   const handleDelete = (item: FileData | FolderData) => {
-    setData(prev => prev.filter(i => i.id !== item.id));
+    deleteItem(item.id);
     notifications.show({
       title: 'Item Deleted',
       message: `${item.name} has been deleted.`,
@@ -66,7 +51,7 @@ export const Homepage = () => {
   return (
     <Folder
       breadcrumbs={breadcrumbs}
-      data={data}
+      data={items}
       loading={loading}
       options={[
         {

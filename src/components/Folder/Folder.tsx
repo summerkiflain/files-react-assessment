@@ -48,7 +48,7 @@ export const Folder = (props: {
         ) : (
           <>
             <ViewComponent items={paginatedData} options={props.options} />
-            {totalPages > 1 && (
+            {totalPages >= 1 && (
               <Pagination
                 total={totalPages}
                 value={activePage}
