@@ -1,4 +1,4 @@
-import { Table } from "@mantine/core";
+import { Table, Badge } from "@mantine/core";
 import { type FileData, type FolderData } from "~/types";
 import { FolderActions } from "../FolderActions";
 
@@ -12,7 +12,13 @@ export const TableView = ({ items, options }: TableViewProps) => {
     <Table.Tr key={item.id}>
       <Table.Td>{item.id}</Table.Td>
       <Table.Td>{item.name}</Table.Td>
-      <Table.Td>{item.type}</Table.Td>
+      <Table.Td>
+        <Badge
+          color={item.type === "folder" ? "blue" : "gray"}
+          variant="light"
+          radius="sm"
+        >{item.type}</Badge>
+      </Table.Td>
       <Table.Td>
         {new Date(item.createdAt).toLocaleDateString("en-US")} at{" "}
         {new Date(item.createdAt).toLocaleTimeString("en-US", {
