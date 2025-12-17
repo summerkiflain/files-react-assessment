@@ -1,6 +1,7 @@
 import { Paper, Stack, Tabs, Pagination, Center, Loader } from "@mantine/core";
 import { useState, type FC } from "react";
 import { type FileData, type FolderData } from "~/types";
+import { type BreadcrumbItem } from "./FolderNavigation";
 import { FolderNavigation } from "./FolderNavigation";
 
 type ViewComponentProps = {
@@ -11,7 +12,7 @@ type ViewComponentProps = {
 const ITEMS_PER_PAGE = 20;
 
 export const Folder = (props: {
-  navTitle: string;
+  breadcrumbs: BreadcrumbItem[];
   data: (FileData | FolderData)[];
   loading: boolean;
   gridView: FC<ViewComponentProps>;
@@ -30,8 +31,8 @@ export const Folder = (props: {
   const ViewComponent = activeTab === "grid" ? props.gridView : props.tableView;
 
   return (
-    <Paper p="md" style={{ margin: 20 }}>
-      <FolderNavigation title={props.navTitle} />
+    <Paper p="md" m={20}>
+      <FolderNavigation items={props.breadcrumbs} />
 
       <Tabs value={activeTab} onChange={(val) => setActiveTab(val ?? "grid")} style={{ marginTop: 20, marginBottom: 20 }}>
         <Tabs.List>

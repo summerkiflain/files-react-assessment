@@ -31,9 +31,14 @@ export const Favorites = () => {
     return <div>Error: {error}</div>;
   }
 
+  const breadcrumbs = [
+    { title: "Home", href: "/" },
+    { title: "Favorites", href: "/favorites" },
+  ];
+
   return (
     <Folder
-      navTitle="Favorites"
+      breadcrumbs={breadcrumbs}
       data={data}
       loading={loading}
       gridView={GridView}

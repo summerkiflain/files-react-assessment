@@ -1,26 +1,37 @@
-import { Breadcrumbs, Anchor, Paper } from "@mantine/core";
+import { Link } from "react-router-dom";
+import { Breadcrumbs, Anchor, Paper, Text } from "@mantine/core";
 import styles from "./FolderNavigation.module.scss";
 
-type FolderNavigationProps = {
+export type BreadcrumbItem = {
   title: string;
+  href: string;
 };
 
-export const FolderNavigation = ({ title }: FolderNavigationProps) => {
+type FolderNavigationProps = {
+  items: BreadcrumbItem[];
+};
+
+export const FolderNavigation = ({ items }: FolderNavigationProps) => {
+  const breadcrumbs = items.map((item, index) => {
+    const isLast = index === items.length - 1;
+    return isLast ? (
+      <Text key={`${index}-${item.title}`} size="xl">
+        {item.title}
+      </Text>
+    ) : (
+      <Anchor component={Link} to={item.href} key={`${index}-${item.title}`} size="xl" underline="never">
+        {item.title}
+      </Anchor>
+    )
+  });
+
   return (
     <Paper
       withBorder
       shadow="xs"
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 10,
-      }}
+      className={styles.navContainer}
     >
-      <Breadcrumbs>
-        <Anchor underline="never" size="xl" className={styles.nav}>
-          {title}
-        </Anchor>
-      </Breadcrumbs>
+      <Breadcrumbs className={styles.nav}>{breadcrumbs}</Breadcrumbs>
     </Paper>
   );
 };

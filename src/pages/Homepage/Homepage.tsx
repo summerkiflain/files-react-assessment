@@ -31,9 +31,11 @@ export const Homepage = () => {
     return <div>Error: {error}</div>;
   }
 
+  const breadcrumbs = [{ title: "Home", href: "/" }];
+
   return (
     <Folder
-      navTitle="Home"
+      breadcrumbs={breadcrumbs}
       data={data}
       loading={loading}
       gridView={GridView}
