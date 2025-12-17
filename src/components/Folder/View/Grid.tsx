@@ -24,7 +24,7 @@ export const GridView = ({ items, options }: GridViewProps) => {
           padding={0}
           withBorder
         >
-          <Group gap={0} wrap="nowrap" align="stretch">
+          <Group gap={0} wrap="nowrap" align="stretch" flex={1}>
             <Badge
               color={item.type === "folder" ? "blue" : "gray"}
               variant="light"
