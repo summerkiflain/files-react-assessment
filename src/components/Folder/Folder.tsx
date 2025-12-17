@@ -4,13 +4,13 @@ import { type FileData, type FolderData } from "~/types";
 import { type BreadcrumbItem } from "./FolderNavigation";
 import { FolderNavigation } from "./FolderNavigation";
 import { GridView, TableView } from "~/components/Folder/View";
+import { ITEMS_PER_PAGE } from "~/constants.ts";
 
 type ViewComponentProps = {
   items: (FileData | FolderData)[];
   options?: { label: string; onClick: (item: FileData | FolderData) => void }[];
 };
 
-const ITEMS_PER_PAGE = 20;
 
 export const Folder = (props: {
   breadcrumbs: BreadcrumbItem[];

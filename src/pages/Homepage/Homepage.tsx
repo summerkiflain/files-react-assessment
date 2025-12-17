@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { notifications } from "@mantine/notifications";
 import { Folder } from "~/components";
 import { type FileData, type FolderData } from "~/types";
+import { NOTIFICATION_AUTOCLOSE } from "~/constants.ts";
 
 export const Homepage = () => {
   const [data, setData] = useState<(FileData | FolderData)[]>([]);
@@ -33,6 +34,35 @@ export const Homepage = () => {
 
   const breadcrumbs = [{ title: "Home", href: "/" }];
 
+  const handleFavorite = (item: FileData | FolderData) => {
+    notifications.show({
+      title: 'Added to Favorites',
+      message: `${item.name} has been added to your favorites.`,
+      color: 'blue',
+      autoClose: NOTIFICATION_AUTOCLOSE,
+    });
+  };
+
+  const handleShare = (item: FileData | FolderData) => {
+    navigator.clipboard.writeText(`${window.location.origin}/assets/${item.type}/${item.name}`);
+    notifications.show({
+      title: 'Link Copied',
+      message: `A shareable link for ${item.name} has been copied to your clipboard.`,
+      color: 'green',
+      autoClose: NOTIFICATION_AUTOCLOSE,
+    });
+  };
+
+  const handleDelete = (item: FileData | FolderData) => {
+    setData(prev => prev.filter(i => i.id !== item.id));
+    notifications.show({
+      title: 'Item Deleted',
+      message: `${item.name} has been deleted.`,
+      color: 'red',
+      autoClose: NOTIFICATION_AUTOCLOSE,
+    });
+  };
+
   return (
     <Folder
       breadcrumbs={breadcrumbs}
@@ -41,37 +71,15 @@ export const Homepage = () => {
       options={[
         {
           label: "Mark as Favorite",
-          onClick() {
-            notifications.show({
-              title: 'Marked as Favorite',
-              message: '',
-              color: 'blue',
-              autoClose: 3000,
-            });
-          },
+          onClick: handleFavorite,
         },
         {
           label: "Share",
-          onClick() {
-            notifications.show({
-              title: 'Shared',
-              message: '',
-              color: 'blue',
-              autoClose: 3000,
-            });
-          },
+          onClick: handleShare,
         },
         {
           label: "Delete",
-          onClick() {
-            console.log("Deleted");
-            notifications.show({
-              title: 'Deleted',
-              message: '',
-              color: 'blue',
-              autoClose: 3000,
-            });
-          },
+          onClick: handleDelete,
         },
       ]}
     />
