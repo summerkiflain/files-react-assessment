@@ -1,4 +1,4 @@
-import { Card, Text, SimpleGrid, Group, Badge } from "@mantine/core";
+import { Card, Text, SimpleGrid, Group, Badge, Stack } from "@mantine/core";
 import { type FileData, type FolderData } from "~/types";
 import { FolderActions } from "../FolderActions";
 
@@ -19,42 +19,55 @@ export const GridView = ({ items, options }: GridViewProps) => {
           key={item.id}
           shadow="sm"
           radius="md"
-          padding="lg"
+          padding={0}
           withBorder
           style={{ overflow: "visible" }}
         >
-          <Group justify="space-between" mb="xs">
-            <Group gap="xs">
-              <Text fw={600}>{item.name}</Text>
+          <Group gap={0} wrap="nowrap" align="stretch">
+            <Badge
+              color={item.type === "folder" ? "blue" : "gray"}
+              variant="light"
+              radius={0}
+              p={5}
+              style={{
+                writingMode: 'vertical-rl',
+                transform: 'rotate(180deg)',
+                height: 'auto',
+                borderBottomRightRadius: ('var(--mantine-radius-md)'),
+                borderTopRightRadius: ('var(--mantine-radius-md)'),
+              }}
+            >
+              {item.type}
+            </Badge>
 
-              <Badge
-                color={item.type === "folder" ? "blue" : "gray"}
-                variant="light"
-                radius="sm"
-              >
-                {item.type}
-              </Badge>
-            </Group>
+            <Stack p="lg" gap="xs" style={{ flex: 1 }}>
+              <Group justify="space-between">
+                <Text fw={600}>
+                  {item.name}
+                </Text>
+                <FolderActions item={item} options={options} />
+              </Group>
 
-            <FolderActions item={item} options={options} />
+              <Group gap={0}>
+                <Text size="sm" c="dimmed">
+                  Created: {new Date(item.createdAt).toLocaleDateString("en-US")} at{" "}
+                  {new Date(item.createdAt).toLocaleTimeString("en-US", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true,
+                  })}
+                </Text>
+                <Text size="sm" c="dimmed">
+                  Updated: {new Date(item.updatedAt).toLocaleDateString("en-US")} at{" "}
+                  {new Date(item.updatedAt).toLocaleTimeString("en-US", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true,
+                  })}
+                </Text>
+              </Group>
+            </Stack>
           </Group>
-
-          <Text size="sm" c="dimmed">
-            Created: {new Date(item.createdAt).toLocaleDateString("en-US")} at{" "}
-            {new Date(item.createdAt).toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-              hour12: true,
-            })}
-          </Text>
-          <Text size="sm" c="dimmed">
-            Updated: {new Date(item.updatedAt).toLocaleDateString("en-US")} at{" "}
-            {new Date(item.updatedAt).toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-              hour12: true,
-            })}
-          </Text>
         </Card>
       ))}
     </SimpleGrid>
