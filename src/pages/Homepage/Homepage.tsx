@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { notifications } from "@mantine/notifications";
 import { Folder } from "~/components";
 import { type FileData, type FolderData } from "~/types";
 
@@ -41,22 +42,35 @@ export const Homepage = () => {
         {
           label: "Mark as Favorite",
           onClick() {
-            // TODO: Implement a proper notification system
-            console.log("Marked as Favorite");
+            notifications.show({
+              title: 'Marked as Favorite',
+              message: '',
+              color: 'blue',
+              autoClose: 3000,
+            });
           },
         },
         {
           label: "Share",
           onClick() {
-            // TODO: Implement a proper notification system
-            console.log("Shared");
+            notifications.show({
+              title: 'Shared',
+              message: '',
+              color: 'blue',
+              autoClose: 3000,
+            });
           },
         },
         {
           label: "Delete",
           onClick() {
-            // TODO: Implement a proper notification system
             console.log("Deleted");
+            notifications.show({
+              title: 'Deleted',
+              message: '',
+              color: 'blue',
+              autoClose: 3000,
+            });
           },
         },
       ]}

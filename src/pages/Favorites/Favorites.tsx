@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { notifications } from "@mantine/notifications";
 import { Folder } from "~/components";
 import { type FileData, type FolderData } from "~/types";
 
@@ -44,29 +45,46 @@ export const Favorites = () => {
         {
           label: "Remove from Favorites",
           onClick(item: FileData | FolderData) {
-            // TODO: Implement a proper notification system
-            console.log(`${item.name} removed from Favorites`);
+            setData(prev => prev.filter(i => i.id !== item.id));
+            notifications.show({
+              title: 'Removed from Favorites',
+              message: `${item.name} has been removed from your favorites.`,
+              color: 'blue',
+              autoClose: 3000,
+            });
           },
         },
         {
           label: "Open item location",
           onClick() {
-            // TODO: Implement a proper notification system
-            console.log("Opened");
+            notifications.show({
+              title: 'Opened',
+              message: '',
+              color: 'blue',
+              autoClose: 3000,
+            });
           },
         },
         {
           label: "Share",
           onClick() {
-            // TODO: Implement a proper notification system
-            console.log("Shared");
+            notifications.show({
+              title: 'Shared',
+              message: '',
+              color: 'blue',
+              autoClose: 3000,
+            });
           },
         },
         {
           label: "Delete",
           onClick() {
-            // TODO: Implement a proper notification system
-            console.log("Deleted");
+            notifications.show({
+              title: 'Deleted',
+              message: '',
+              color: 'blue',
+              autoClose: 3000,
+            });
           },
         },
       ]}
