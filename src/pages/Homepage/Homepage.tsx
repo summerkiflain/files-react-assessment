@@ -29,13 +29,19 @@ export const Homepage = () => {
   };
 
   const handleShare = (item: FileData | FolderData) => {
-    navigator.clipboard.writeText(`${window.location.origin}/assets/${item.type}/${item.name}`);
-    notifications.show({
-      title: 'Link Copied',
-      message: `A shareable link for ${item.name} has been copied to your clipboard.`,
-      color: 'green',
-      autoClose: NOTIFICATION_AUTOCLOSE,
-    });
+    try {
+      navigator.clipboard?.writeText(`${window.location.origin}/assets/${item.type}/${item.name}`);
+      notifications.show({
+        title: 'Link Copied',
+        message: `A shareable link for ${item.name} has been copied to your clipboard.`,
+        color: 'green',
+        autoClose: NOTIFICATION_AUTOCLOSE,
+      });
+    } catch (err) {
+      if (err instanceof Error) {
+        console.error('Failed to copy link:', err);
+      }
+    }
   };
 
   const handleDelete = (item: FileData | FolderData) => {
