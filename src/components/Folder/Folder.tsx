@@ -1,4 +1,4 @@
-import { Paper, Stack, Tabs } from "@mantine/core";
+import { Paper, Stack, Tabs, Pagination } from "@mantine/core";
 import { useState, type FC } from "react";
 import { type FileData, type FolderData } from "~/types";
 import { FolderNavigation } from "./FolderNavigation";
@@ -8,6 +8,8 @@ type ViewComponentProps = {
   options?: { label: string; onClick: (item: FileData | FolderData) => void }[];
 };
 
+const ITEMS_PER_PAGE = 20;
+
 export const Folder = (props: {
   navTitle: string;
   data: (FileData | FolderData)[];
@@ -16,6 +18,13 @@ export const Folder = (props: {
   options?: { label: string; onClick: (item: FileData | FolderData) => void }[];
 }) => {
   const [activeTab, setActiveTab] = useState("grid");
+  const [activePage, setPage] = useState(1);
+
+  const totalPages = Math.ceil(props.data.length / ITEMS_PER_PAGE);
+  const paginatedData = props.data.slice(
+    (activePage - 1) * ITEMS_PER_PAGE,
+    activePage * ITEMS_PER_PAGE
+  );
 
   const ViewComponent = activeTab === "grid" ? props.gridView : props.tableView;
 
@@ -31,7 +40,15 @@ export const Folder = (props: {
       </Tabs>
 
       <Stack>
-        <ViewComponent items={props.data} options={props.options} />
+        <ViewComponent items={paginatedData} options={props.options} />
+        {totalPages > 1 && (
+          <Pagination
+            total={totalPages}
+            value={activePage}
+            onChange={setPage}
+            style={{ alignSelf: "center", marginTop: 20 }}
+          />
+        )}
       </Stack>
     </Paper>
   );
