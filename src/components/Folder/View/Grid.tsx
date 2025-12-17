@@ -1,7 +1,13 @@
 import { Card, Text, SimpleGrid, Group, Badge } from "@mantine/core";
+import { type FileData, type FolderData } from "~/types";
 import { FolderActions } from "../FolderActions";
 
-export const GridView = ({ items, options }) => {
+type GridViewProps = {
+  items: (FileData | FolderData)[];
+  options?: { label: string; onClick: (item: FileData | FolderData) => void }[];
+};
+
+export const GridView = ({ items, options }: GridViewProps) => {
   return (
     <SimpleGrid
       cols={{ base: 1, sm: 2, md: 3, lg: 4 }}

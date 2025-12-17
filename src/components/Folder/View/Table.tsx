@@ -1,12 +1,26 @@
 import { Table } from "@mantine/core";
+import { type FileData, type FolderData } from "~/types";
 import { FolderActions } from "../FolderActions";
 
-export const TableView = ({ items, options }) => {
+type TableViewProps = {
+  items: (FileData | FolderData)[];
+  options?: { label: string; onClick: (item: FileData | FolderData) => void }[];
+};
+
+export const TableView = ({ items, options }: TableViewProps) => {
   const rows = items.map((item) => (
     <Table.Tr key={item.id}>
       <Table.Td>{item.id}</Table.Td>
       <Table.Td>{item.name}</Table.Td>
       <Table.Td>{item.type}</Table.Td>
+      <Table.Td>
+        {new Date(item.createdAt).toLocaleDateString("en-US")} at{" "}
+        {new Date(item.createdAt).toLocaleTimeString("en-US", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        })}
+      </Table.Td>
       <Table.Td>
         {new Date(item.updatedAt).toLocaleDateString("en-US")} at{" "}
         {new Date(item.updatedAt).toLocaleTimeString("en-US", {
@@ -15,11 +29,8 @@ export const TableView = ({ items, options }) => {
           hour12: true,
         })}
       </Table.Td>
-      <Table.Td>{item.updatedAt}</Table.Td>
       <Table.Td>
-        <Table.Td>
-          <FolderActions item={item} options={options} />
-        </Table.Td>
+        <FolderActions item={item} options={options} />
       </Table.Td>
     </Table.Tr>
   ));

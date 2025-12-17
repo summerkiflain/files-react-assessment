@@ -1,18 +1,33 @@
 import { ActionIcon, Paper, Text } from "@mantine/core";
 import { IconDots } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
+import { type FileData, type FolderData } from "~/types";
 
-export const FolderActions = (props: any) => {
+type FolderActionsProps = {
+  item: FileData | FolderData;
+  options?: { label: string; onClick: (item: FileData | FolderData) => void }[];
+};
+
+export const FolderActions = ({ item, options }: FolderActionsProps) => {
   const [open, setOpen] = useState(false);
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.addEventListener("click", (e: any) => {
-      if (ref.current && !(ref.current as any).contains(e.target)) {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) {
         setOpen(false);
       }
-    });
-  });
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  if (!options) {
+    return null;
+  }
 
   return (
     <div
@@ -45,7 +60,7 @@ export const FolderActions = (props: any) => {
             background: "white",
           }}
         >
-          {props.options.map((option: any, index: number) => {
+          {options.map((option, index) => {
             return (
               <Text
                 key={index}
@@ -55,7 +70,7 @@ export const FolderActions = (props: any) => {
                   padding: 4,
                 }}
                 onClick={() => {
-                  option.onClick(props.item);
+                  option.onClick(item);
                   setOpen(false);
                 }}
               >

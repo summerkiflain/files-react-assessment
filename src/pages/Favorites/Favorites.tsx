@@ -1,19 +1,31 @@
 import { useEffect, useState } from "react";
 import { Folder } from "~/components";
 import { GridView, TableView } from "~/components/Folder/View";
+import { type FileData, type FolderData } from "~/types";
 
 export const Favorites = () => {
-  const [data, setData] = useState([]);
+  const [data, setData] = useState<(FileData | FolderData)[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/items.json")
+    fetch("/favorites.json")
       .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to fetch favorites");
+        }
         return res.json();
       })
       .then((result) => {
         setData(result.items);
+      })
+      .catch((error) => {
+        setError(error.message);
       });
-  }, [{}]);
+  }, []);
+
+  if (error) {
+    return <div>Error: {error}</div>;
+  }
 
   return (
     <Folder
@@ -24,26 +36,30 @@ export const Favorites = () => {
       options={[
         {
           label: "Remove from Favorites",
-          onClick(item: any) {
-            alert(`${item.name} removed from Favorites`);
+          onClick(item: FileData | FolderData) {
+            // TODO: Implement a proper notification system
+            console.log(`${item.name} removed from Favorites`);
           },
         },
         {
           label: "Open item location",
           onClick() {
-            alert("Opened");
+            // TODO: Implement a proper notification system
+            console.log("Opened");
           },
         },
         {
           label: "Share",
           onClick() {
-            alert("Shared");
+            // TODO: Implement a proper notification system
+            console.log("Shared");
           },
         },
         {
           label: "Delete",
-          onClick(item: unknown) {
-            alert("Deleted");
+          onClick() {
+            // TODO: Implement a proper notification system
+            console.log("Deleted");
           },
         },
       ]}
