@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Folder } from "~/components";
-import { GridView, TableView } from "~/components/Folder/View/";
 import { type FileData, type FolderData } from "~/types";
 
 export const Homepage = () => {
@@ -38,8 +37,6 @@ export const Homepage = () => {
       breadcrumbs={breadcrumbs}
       data={data}
       loading={loading}
-      gridView={GridView}
-      tableView={TableView}
       options={[
         {
           label: "Mark as Favorite",

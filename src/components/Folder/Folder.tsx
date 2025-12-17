@@ -3,6 +3,7 @@ import { useState, type FC } from "react";
 import { type FileData, type FolderData } from "~/types";
 import { type BreadcrumbItem } from "./FolderNavigation";
 import { FolderNavigation } from "./FolderNavigation";
+import { GridView, TableView } from "~/components/Folder/View";
 
 type ViewComponentProps = {
   items: (FileData | FolderData)[];
@@ -15,8 +16,6 @@ export const Folder = (props: {
   breadcrumbs: BreadcrumbItem[];
   data: (FileData | FolderData)[];
   loading: boolean;
-  gridView: FC<ViewComponentProps>;
-  tableView: FC<ViewComponentProps>;
   options?: { label: string; onClick: (item: FileData | FolderData) => void }[];
 }) => {
   const [activeTab, setActiveTab] = useState("grid");
@@ -28,13 +27,13 @@ export const Folder = (props: {
     activePage * ITEMS_PER_PAGE
   );
 
-  const ViewComponent = activeTab === "grid" ? props.gridView : props.tableView;
+  const ViewComponent: FC<ViewComponentProps> = activeTab === "grid" ? GridView : TableView;
 
   return (
     <Paper p="md" m={20}>
       <FolderNavigation items={props.breadcrumbs} />
 
-      <Tabs value={activeTab} onChange={(val) => setActiveTab(val ?? "grid")} style={{ marginTop: 20, marginBottom: 20 }}>
+      <Tabs value={activeTab} onChange={(val) => setActiveTab(val ?? "grid")} mt={20} mb={20}>
         <Tabs.List>
           <Tabs.Tab value="grid">Grid View</Tabs.Tab>
           <Tabs.Tab value="table">Table View</Tabs.Tab>
@@ -54,7 +53,8 @@ export const Folder = (props: {
                 total={totalPages}
                 value={activePage}
                 onChange={setPage}
-                style={{ alignSelf: "center", marginTop: 20 }}
+                mt={20}
+                style={{ alignSelf: "center" }}
               />
             )}
           </>
