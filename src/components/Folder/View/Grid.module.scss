@@ -1,0 +1,7 @@
+.verticalBadge {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  height: auto;
+  border-bottom-right-radius: ('var(--mantine-radius-md)');
+  border-top-right-radius: ('var(--mantine-radius-md)');
+}

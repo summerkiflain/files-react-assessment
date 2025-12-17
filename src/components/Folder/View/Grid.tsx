@@ -2,6 +2,8 @@ import { Card, Text, SimpleGrid, Group, Badge, Stack } from "@mantine/core";
 import { type FileData, type FolderData } from "~/types";
 import { FolderActions } from "../FolderActions";
 
+import styles from './Grid.module.scss'
+
 type GridViewProps = {
   items: (FileData | FolderData)[];
   options?: { label: string; onClick: (item: FileData | FolderData) => void }[];
@@ -21,7 +23,6 @@ export const GridView = ({ items, options }: GridViewProps) => {
           radius="md"
           padding={0}
           withBorder
-          style={{ overflow: "visible" }}
         >
           <Group gap={0} wrap="nowrap" align="stretch">
             <Badge
@@ -29,18 +30,12 @@ export const GridView = ({ items, options }: GridViewProps) => {
               variant="light"
               radius={0}
               p={5}
-              style={{
-                writingMode: 'vertical-rl',
-                transform: 'rotate(180deg)',
-                height: 'auto',
-                borderBottomRightRadius: ('var(--mantine-radius-md)'),
-                borderTopRightRadius: ('var(--mantine-radius-md)'),
-              }}
+              className={styles.verticalBadge}
             >
               {item.type}
             </Badge>
 
-            <Stack p="lg" gap="xs" style={{ flex: 1 }}>
+            <Stack p="lg" gap="xs" flex={1}>
               <Group justify="space-between">
                 <Text fw={600}>
                   {item.name}

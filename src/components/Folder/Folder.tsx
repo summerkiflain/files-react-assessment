@@ -40,9 +40,9 @@ export const Folder = (props: {
         </Tabs.List>
       </Tabs>
 
-      <Stack>
+      <Stack align={"center"}>
         {props.loading ? (
-          <Center style={{ height: '20vh' }}>
+          <Center h={'20vh'}>
             <Loader size={24} />
           </Center>
         ) : (
@@ -54,7 +54,6 @@ export const Folder = (props: {
                 value={activePage}
                 onChange={setPage}
                 mt={20}
-                style={{ alignSelf: "center" }}
               />
             )}
           </>

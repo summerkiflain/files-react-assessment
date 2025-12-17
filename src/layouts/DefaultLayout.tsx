@@ -1,18 +1,15 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { Button, Paper, Stack } from "@mantine/core";
 
+import styles from "./DefaultLayout.module.scss";
+
 export const Sidebar = () => {
   const location = useLocation();
 
   return (
     <Paper
       withBorder
-      style={{
-        width: 200,
-        height: "100vh",
-        background: "#f9f9f9",
-        padding: 20,
-      }}
+      className={styles.sidebarContainer}
     >
       <Stack>
         <Button
@@ -22,7 +19,6 @@ export const Sidebar = () => {
         >
           Home
         </Button>
-
         <Button
           component={Link}
           to="/favorites"
@@ -37,23 +33,10 @@ export const Sidebar = () => {
 
 export const DefaultLayout = () => {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        width: "100%",
-        height: "100vh",
-      }}
-    >
+    <div className={styles.mainContainer}>
       <Sidebar />
 
-      <div
-        style={{
-          padding: 20,
-          flex: 1,
-          overflowY: "auto",
-        }}
-      >
+      <div className={styles.mainContent}>
         <Outlet />
       </div>
     </div>
