@@ -1,4 +1,4 @@
-import { Breadcrumbs, Anchor } from "@mantine/core";
+import { Breadcrumbs, Anchor, Paper } from "@mantine/core";
 import styles from "./FolderNavigation.module.scss";
 
 type FolderNavigationProps = {
@@ -7,10 +7,20 @@ type FolderNavigationProps = {
 
 export const FolderNavigation = ({ title }: FolderNavigationProps) => {
   return (
-    <Breadcrumbs>
-      <Anchor underline="never" size="xl" className={styles.nav}>
-        {title}
-      </Anchor>
-    </Breadcrumbs>
+    <Paper
+      withBorder
+      shadow="xs"
+      style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 10,
+      }}
+    >
+      <Breadcrumbs>
+        <Anchor underline="never" size="xl" className={styles.nav}>
+          {title}
+        </Anchor>
+      </Breadcrumbs>
+    </Paper>
   );
 };

@@ -29,7 +29,7 @@ export const Homepage = () => {
 
   return (
     <Folder
-      navTitle="Homepage"
+      navTitle="Home"
       data={data}
       gridView={GridView}
       tableView={TableView}

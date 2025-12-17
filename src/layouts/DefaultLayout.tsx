@@ -20,7 +20,7 @@ export const Sidebar = () => {
           to="/"
           variant={location.pathname === "/" ? "filled" : "default"}
         >
-          Homepage
+          Home
         </Button>
 
         <Button
@@ -49,8 +49,9 @@ export const DefaultLayout = () => {
 
       <div
         style={{
-          padding: 30,
+          padding: 20,
           flex: 1,
+          overflowY: "auto",
         }}
       >
         <Outlet />
