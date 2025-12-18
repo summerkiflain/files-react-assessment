@@ -1,8 +1,9 @@
 import { notifications } from "@mantine/notifications";
 import { Folder } from "~/components";
-import { type FileData, type FolderData } from "~/types";
+import type { FileData, FolderData } from "~/types";
 import { NOTIFICATION_AUTOCLOSE } from "~/constants.ts";
 import { useItems } from '~/context/ItemsContext.tsx';
+import { handleShare } from '~/helpers'
 
 export const Homepage = () => {
   const { items, loading, addFavorite, deleteItem } = useItems();
@@ -25,22 +26,6 @@ export const Homepage = () => {
         color: 'red',
         autoClose: NOTIFICATION_AUTOCLOSE,
       });
-    }
-  };
-
-  const handleShare = (item: FileData | FolderData) => {
-    try {
-      navigator.clipboard?.writeText(`${window.location.origin}/assets/${item.type}/${item.name}`);
-      notifications.show({
-        title: 'Link Copied',
-        message: `A shareable link for ${item.name} has been copied to your clipboard.`,
-        color: 'green',
-        autoClose: NOTIFICATION_AUTOCLOSE,
-      });
-    } catch (err) {
-      if (err instanceof Error) {
-        console.error('Failed to copy link:', err);
-      }
     }
   };
 

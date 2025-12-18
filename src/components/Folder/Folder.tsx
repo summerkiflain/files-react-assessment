@@ -1,10 +1,12 @@
 import { Paper, Stack, Tabs, Pagination, Center, Loader } from "@mantine/core";
 import { useState, type FC } from "react";
-import { type FileData, type FolderData } from "~/types";
+import type { FileData, FolderData } from "~/types";
 import { type BreadcrumbItem } from "./FolderNavigation";
 import { FolderNavigation } from "./FolderNavigation";
 import { GridView, TableView } from "~/components/Folder/View";
 import { ITEMS_PER_PAGE } from "~/constants.ts";
+
+import styles from './Folder.module.scss'
 
 type ViewComponentProps = {
   items: (FileData | FolderData)[];
@@ -40,7 +42,7 @@ export const Folder = (props: {
         </Tabs.List>
       </Tabs>
 
-      <Stack align={"center"}>
+      <Stack className={styles.overflowXScroll}>
         {props.loading ? (
           <Center h={'20vh'}>
             <Loader size={24} />
@@ -54,6 +56,7 @@ export const Folder = (props: {
                 value={activePage}
                 onChange={setPage}
                 mt={20}
+                className={styles.pagination}
               />
             )}
           </>

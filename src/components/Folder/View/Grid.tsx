@@ -1,5 +1,5 @@
 import { Card, Text, SimpleGrid, Group, Badge, Stack } from "@mantine/core";
-import { type FileData, type FolderData } from "~/types";
+import type { FileData, FolderData } from "~/types";
 import { FolderActions } from "../FolderActions";
 
 import styles from './Grid.module.scss'

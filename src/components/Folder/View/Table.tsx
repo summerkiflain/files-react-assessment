@@ -1,6 +1,8 @@
 import { Table, Badge } from "@mantine/core";
-import { type FileData, type FolderData } from "~/types";
+import type { FileData, FolderData } from "~/types";
 import { FolderActions } from "../FolderActions";
+
+import styles from './Table.module.scss'
 
 type TableViewProps = {
   items: (FileData | FolderData)[];
@@ -17,7 +19,10 @@ export const TableView = ({ items, options }: TableViewProps) => {
           color={item.type === "folder" ? "blue" : "gray"}
           variant="light"
           radius="sm"
-        >{item.type}</Badge>
+          className={styles.horizontalBadge}
+        >
+          {item.type}
+        </Badge>
       </Table.Td>
       <Table.Td>
         {new Date(item.createdAt).toLocaleDateString("en-US")} at{" "}

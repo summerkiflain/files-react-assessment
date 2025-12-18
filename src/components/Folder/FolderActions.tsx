@@ -1,6 +1,6 @@
 import { ActionIcon, Menu } from "@mantine/core";
 import { IconDots } from "@tabler/icons-react";
-import { type FileData, type FolderData } from "~/types";
+import type { FileData, FolderData } from "~/types";
 
 type FolderActionsProps = {
   item: FileData | FolderData;
